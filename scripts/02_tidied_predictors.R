@@ -8,7 +8,7 @@ library(here)
 library(readxl)
 library(dplyr)
 
-# Mapping file name -> school year
+# File name -> school year
 li_el_iep_files <- tibble(
   file = c("demographics_lepsped_2015 (1).xls",
            "lep_sped_frl_report_2016_20151023.xls",
@@ -23,41 +23,42 @@ li_el_iep_files <- tibble(
                   "SY 2020-21", "SY 2021-22", "SY 2022-23", "SY 2023-24")
 )
 
-# Read one SY file: find columns by header text (structure/content differs across SYs)
+# Read one SY file; locating columns from headers (structure/content differs across SYs)
 read_li_el_iep <- function(file, school_year) {
   path <- here("data", "raw", "lowincome_el_iep", file)
   
-  # Identifying school-level sheet
+  # Pulling school-level sheet
   school_sheet <- grep("Schools", excel_sheets(path), value = TRUE)
   raw <- read_excel(path, sheet = school_sheet, col_names = FALSE, col_types = "text")
   
-  # Column labels sit on the row containing "School ID" (row 2 in most years, row 3 in 2024)
+  # Col labels are always on row containing "School ID" (row # varies across SYs)
   header <- which(rowSums(raw == "School ID", na.rm = TRUE) > 0)[1]
-  labels  <- unlist(raw[header, ])       # column labels (School ID, Total, N, %, ...)
-  measure <- unlist(raw[header - 1, ])   # the row above, naming each measure
+  labels  <- unlist(raw[header, ])
+  measure <- unlist(raw[header - 1, ])   
   
-  # Find columns by label
+  # Assigning col position by labels
   col_id    <- which(labels == "School ID")
   col_name  <- which(labels == "School Name")
-  col_net   <- which(labels %in% c("Network", "Networks"))
+  col_network   <- which(labels %in% c("Network", "Networks"))
   col_total <- which(labels == "Total")
-  pct       <- which(labels == "%")   # the three % columns, in order: EL, SpED, economic
+  pct       <- which(labels == "%")
   
-  # Stop with an error if the layout is not what we expect
+  # Layout check
   stopifnot(length(pct) == 3,
             measure[pct[1] - 1] %in% c("Bilingual", "State English Learners"),
             measure[pct[2] - 1] %in% c("SpED", "Diverse Learners"))
   
-  body <- raw[-(1:header), ]   # drop everything down to and including the label row
-  
-  tibble(school_id = body[[col_id]], school_name = body[[col_name]],
-         network = body[[col_net]], enrollment = body[[col_total]],
-         pct_el = body[[pct[1]]], pct_sped = body[[pct[2]]],
-         pct_econ_disadv = body[[pct[3]]]) |>
-    filter(grepl("^[0-9]+$", school_id)) |>   # keep only rows with a numeric school ID
+  # Create one table per SY
+  tibble(school_id = raw[[col_id]], school_name = raw[[col_name]],
+         network = raw[[col_network]], total_enrollment = raw[[col_total]],
+         pct_eng_learn = raw[[pct[1]]], pct_spec_ed = raw[[pct[2]]],
+         pct_econ_disadv = raw[[pct[3]]]) |>
+    # Keep only school rows
+    filter(grepl("^[0-9]+$", school_id)) |>
     mutate(school_year = school_year,
-           across(c(enrollment, pct_el, pct_sped, pct_econ_disadv), as.numeric))
+           across(c(total_enrollment, pct_eng_learn, pct_spec_ed, pct_econ_disadv), as.numeric))
 }
 
-# Run it once per row of the lookup table and stack the years
-predictors_el <- bind_rows(Map(read_li_el_iep, li_el_iep_files$file, li_el_iep_files$school_year))
+# Run for each SY file and stack tables
+predictors_li_el_iep <- bind_rows(Map(read_li_el_iep, li_el_iep_files$file, li_el_iep_files$school_year))
+write.csv(predictors_li_el_iep, here("data", "tidied", "predictors_tidied.csv"), row.names = FALSE)
