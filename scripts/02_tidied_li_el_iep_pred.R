@@ -1,4 +1,4 @@
-# File: 02_tidied_predictors.R
+# File: 02_tidied_li_el_iep_pred.R
 # Purpose: Build one row per school per SY with % economically disadvantaged, 
 # % w/ disability, % EL, and total school enrollment
 # Input: data/raw/li_el_iep/ (one file per SY)
@@ -61,4 +61,4 @@ read_li_el_iep <- function(file, school_year) {
 
 # Run for each SY file and stack tables
 predictors_li_el_iep <- bind_rows(Map(read_li_el_iep, li_el_iep_files$file, li_el_iep_files$school_year))
-write.csv(predictors_li_el_iep, here("data", "tidied", "predictors_tidied.csv"), row.names = FALSE)
+write.csv(predictors_li_el_iep, here("data", "tidied", "pred_li_el_iep_tidied.csv"), row.names = FALSE)
