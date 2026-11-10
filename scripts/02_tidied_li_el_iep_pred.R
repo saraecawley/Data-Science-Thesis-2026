@@ -1,8 +1,8 @@
 # File: 02_tidied_li_el_iep_pred.R
 # Purpose: Build one row per school per SY with % economically disadvantaged, 
 # % w/ disability, % EL, and total school enrollment
-# Input: data/raw/li_el_iep/ (one file per SY)
-# Output: data/tidied/predictors_tidied.csv
+# Input: data/raw/lowincome_el_iep/ (one file per SY)
+# Output: data/tidied/pred_li_el_iep_tidied.csv
 
 library(here)
 library(readxl)
@@ -31,7 +31,7 @@ read_li_el_iep <- function(file, school_year) {
   school_sheet <- grep("Schools", excel_sheets(path), value = TRUE)
   raw <- read_excel(path, sheet = school_sheet, col_names = FALSE, col_types = "text")
   
-  # Col labels are always on row containing "School ID" (row # varies across SYs)
+  # Col labels are always on row containing "School ID"
   header <- which(rowSums(raw == "School ID", na.rm = TRUE) > 0)[1]
   labels  <- unlist(raw[header, ])
   measure <- unlist(raw[header - 1, ])   
