@@ -33,7 +33,7 @@ read_li_el_iep <- function(file, school_year) {
   
   # Col labels are always on row containing "School ID"
   header <- which(rowSums(raw == "School ID", na.rm = TRUE) > 0)[1]
-  labels  <- unlist(raw[header, ])
+  labels <- unlist(raw[header, ])
   measure <- unlist(raw[header - 1, ])   
   
   # Assigning col position by labels

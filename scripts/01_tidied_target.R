@@ -11,8 +11,7 @@ library(tidyr)
 # Read the data sheet of the raw FOT file
 targetFOT_raw <- read_excel(
   here("data", "raw", "metrics_9ot_schoollevel.xlsx"),
-  sheet = "9OT - School Level"
-  )
+  sheet = "9OT - School Level")
 
 # Columns: ID, school name, FOT per SY, and student count per SY
 sy <- c("SY 2014-15", "SY 2015-16", "SY 2016-17", "SY 2017-18", "SY 2018-19",

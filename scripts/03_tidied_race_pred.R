@@ -31,8 +31,8 @@ read_race <- function(file, school_year) {
   raw <- read_excel(path, sheet = school_sheet, col_names = FALSE, col_types = "text")
   
   # Col labels are always on row containing "School ID"
-  header  <- which(rowSums(raw == "School ID", na.rm = TRUE) > 0)[1]
-  labels  <- unlist(raw[header, ])
+  header <- which(rowSums(raw == "School ID", na.rm = TRUE) > 0)[1]
+  labels <- unlist(raw[header, ])
   measure <- unlist(raw[header - 1, ])
   col_id <- which(labels == "School ID")
   # Pct scale differs across years -> using counts to calculate pct
@@ -42,7 +42,7 @@ read_race <- function(file, school_year) {
   stopifnot(length(num) == 9, grepl("Available", measure[num[9]]))
   
   # Keep only school rows
-  body   <- raw[grepl("^[0-9]+$", raw[[col_id]]), ]
+  body <- raw[grepl("^[0-9]+$", raw[[col_id]]), ]
   counts <- sapply(body[num[1:8]], as.numeric)
   
   # Simpson's index = sum of squared racial group shares
