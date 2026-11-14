@@ -37,11 +37,11 @@ read_li_el_iep <- function(file, school_year) {
   measure <- unlist(raw[header - 1, ])   
   
   # Assigning col position by labels
-  col_id    <- which(labels == "School ID")
-  col_name  <- which(labels == "School Name")
-  col_network   <- which(labels %in% c("Network", "Networks"))
+  col_id <- which(labels == "School ID")
+  col_name <- which(labels == "School Name")
+  col_network <- which(labels %in% c("Network", "Networks"))
   col_total <- which(labels == "Total")
-  pct       <- which(labels == "%")
+  pct <- which(labels == "%")
   
   # Layout check
   stopifnot(length(pct) == 3,
