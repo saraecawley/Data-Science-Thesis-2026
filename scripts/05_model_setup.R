@@ -1,10 +1,11 @@
-# File: 05_model_setup.R
+# 05_model_setup.R
 # Purpose: Setup for all 3 models (ridge, random forest, and xgboost)
 # Input: data/tidied/merged_targPred_tidied.csv
 
 library(here)
 library(dplyr)
-set.seed(3030)
+seed <- 3030
+set.seed(seed)
 
 merged_targPred <- read.csv(here("data", "tidied", "merged_targPred_tidied.csv"))
 
@@ -24,17 +25,22 @@ full_vars <- c(base_vars, "pct_eng_learn", "pct_spec_ed",
 # Drop all rows w/ NA values
 complete_rows <- function(d) {d[complete.cases(d[, full_vars]), ]}
 
-# Final test/train samples
+# Final test/train samples (no NA values)
 train_final <- complete_rows(train)
 test_final <- complete_rows(test)
 
 # Expanding window validation
 train_yrs <- sort(unique(train$school_year))
+# For runs WITHOUT NA values
 tv_folds <- lapply(3:(length(train_yrs)-1), function(k) {
   list(
     train = complete_rows(filter(train, school_year %in% train_yrs[1:k])),
-    validate = complete_rows(filter(train, school_year == train_yrs[k+1])))
-})
+    validate = complete_rows(filter(train, school_year == train_yrs[k+1])))})
+# For runs WITH NA values
+tv_folds_na <- lapply(3:(length(train_yrs)-1), function(k) {
+  list(
+    train = filter(train, school_year %in% train_yrs[1:k]),
+    validate = filter(train, school_year == train_yrs[k+1]))})
 
 # RMSE
 rmse <- function(y, p) sqrt(mean((y - p)^2))

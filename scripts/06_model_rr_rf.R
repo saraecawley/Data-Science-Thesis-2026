@@ -1,4 +1,4 @@
-# File: 06_model_ridge_rf.R
+# 06_model_rr_rf.R
 # Purpose: Ridge regression and random forest (baseline + full models)
 # Input: 05_model_setup.R
 # Output: data/results/ridge_rf_results.rds
@@ -74,12 +74,10 @@ rf_cv_rmse <- function(vars, grid) {
                     data = f$train[, c("on_track_rate", vars)],
                     mtry = grid$mtry[i],
                     min.node.size = grid$min_node[i],
-                    respect.unordered.factors = "order")
+                    respect.unordered.factors = "order", seed = seed)
       pred <- predict(fit, f$validate)$predictions
       rmse(f$validate$on_track_rate, pred)
-    })
-    mean(fold_rmse)
-  })}
+    }) mean(fold_rmse)})}
 
 # Hyperparameter tuning for baseline and full models
 rf_base_rmse <- rf_cv_rmse(base_vars, rf_base_grid)
@@ -93,14 +91,14 @@ best_full_rf <- rf_full_grid[which.min(rf_full_rmse), ]
 rf_base <- ranger(
   on_track_rate ~ ., data = train_final[, c("on_track_rate", base_vars)],
   mtry = best_base_rf$mtry, min.node.size = best_base_rf$min_node,
-  respect.unordered.factors = "order")
+  respect.unordered.factors = "order", seed = seed)
 rf_base_pred <- predict(rf_base, test_final)$predictions
 
 # Full model
 rf_full <- ranger(
   on_track_rate ~ ., data = train_final[, c("on_track_rate", full_vars)],
   mtry = best_full_rf$mtry, min.node.size = best_full_rf$min_node,
-  respect.unordered.factors = "order")
+  respect.unordered.factors = "order", seed = seed)
 rf_full_pred <- predict(rf_full, test_final)$predictions
 
 # Calculate test RMSE
@@ -113,8 +111,7 @@ rf_results <- data.frame(
   Best_mtry = c(best_base_rf$mtry, best_full_rf$mtry),
   Best_min_node = c(best_base_rf$min_node, best_full_rf$min_node),
   Validation_RMSE = c(min(rf_base_rmse), min(rf_full_rmse)),
-  Test_RMSE = c(rf_test_base_rmse, rf_test_full_rmse)
-)
+  Test_RMSE = c(rf_test_base_rmse, rf_test_full_rmse))
 
 # Creating file containing ridge regression and random forest results
 saveRDS(list(ridge = rr_results, rf = rf_results),
