@@ -52,7 +52,7 @@ rr_test_full_rmse <- rmse(test_final$on_track_rate, rr_full_pred)
 
 # Ridge regression results
 rr_results <- data.frame(
-  Model = c("Ridge Baseline", "Ridge Full"),
+  Model = c("Ridge Base", "Ridge Full"),
   Best_Lambda = c(best_base_lambda, best_full_lambda),
   Validation_RMSE = c(min(rr_base_rmse), min(rr_full_rmse)),
   Test_RMSE = c(rr_test_base_rmse, rr_test_full_rmse))
@@ -109,12 +109,12 @@ rf_test_full_rmse <- rmse(test_final$on_track_rate, rf_full_pred)
 
 # Random forest results
 rf_results <- data.frame(
-  Model = c("RF Baseline", "RF Full"),
+  Model = c("RF Base", "RF Full"),
   Best_mtry = c(best_base_rf$mtry, best_full_rf$mtry),
   Best_min_node = c(best_base_rf$min_node, best_full_rf$min_node),
   Validation_RMSE = c(min(rf_base_rmse), min(rf_full_rmse)),
   Test_RMSE = c(rf_test_base_rmse, rf_test_full_rmse))
 
 # Creating file containing ridge regression and random forest results
-saveRDS(list(ridge = rr_results, rf = rf_results),
+saveRDS(list(rr = rr_results, rf = rf_results),
         here("data", "results", "rr_rf_results.rds"))

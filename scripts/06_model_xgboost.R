@@ -63,9 +63,9 @@ xgb_row <- function(r, label) {
              Validation_RMSE = r$val_rmse,
              Test_RMSE = rmse(test_final$on_track_rate, r$pred))}
 xgb_results <- rbind(
-  xgb_row(xgb_mod_match$base, "(No NAs) XGB Baseline"),
+  xgb_row(xgb_mod_match$base, "(No NAs) XGB Base"),
   xgb_row(xgb_mod_match$full, "(No NAs) XGB Full"),
-  xgb_row(xgb_na$base, "(w/ NAs) XGB Baseline"),
+  xgb_row(xgb_na$base, "(w/ NAs) XGB Base"),
   xgb_row(xgb_na$full, "(w/ NAs) XGB Full"))
 
 # Creating file containing XGBoost results
