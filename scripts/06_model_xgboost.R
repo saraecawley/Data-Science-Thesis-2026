@@ -6,20 +6,6 @@ library(here)
 library(xgboost)
 source(here("scripts", "04_model_setup.R"))
 
-# Matrix that keeps NA vals
-xgb_matrix <- function(d, vars) {
-  model.matrix(~ ., model.frame(~ ., d[, vars], na.action = na.pass))[, -1, drop = FALSE]
-}
-
-# Fit XGBoost trained model
-xgb_fit <- function(d, vars, max_depth, eta, nrounds) {
-  xgb.train(
-    params = list(objective = "reg:squarederror", max_depth = max_depth, eta = eta,
-                  subsample = 0.8, min_child_weight = 5, seed = seed, nthread = 1),
-    data = xgb.DMatrix(xgb_matrix(d, vars), label = d$on_track_rate),
-    nrounds = nrounds, verbose = 0)
-}
-
 # Test hyperparameters
 xgb_hyp_grid <- expand.grid(max_depth = c(1, 2, 3), 
                             eta = c(0.05, 0.1), 
