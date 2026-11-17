@@ -36,7 +36,7 @@ tv_folds <- lapply(3:(length(train_yrs)-1), function(k) {
   list(
     train = complete_rows(filter(train, school_year %in% train_yrs[1:k])),
     validate = complete_rows(filter(train, school_year == train_yrs[k+1])))})
-# For runs WITH NA values
+# For XGBoost runs WITH NA values
 tv_folds_na <- lapply(3:(length(train_yrs)-1), function(k) {
   list(
     train = filter(train, school_year %in% train_yrs[1:k]),

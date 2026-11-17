@@ -117,4 +117,4 @@ rf_results <- data.frame(
 
 # Creating file containing ridge regression and random forest results
 saveRDS(list(ridge = rr_results, rf = rf_results),
-        here("data", "results", "ridge_rf_results.rds"))
+        here("data", "results", "rr_rf_results.rds"))
