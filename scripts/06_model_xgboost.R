@@ -1,13 +1,16 @@
-# 07_model_xgboost.R - XGBoost (baseline + full models) (matched rows & NA)
-# Input: 05_model_setup.R & Output: data/results/xgb_results.rds
+# 06_model_xgboost.R
+# SUMMARY ... XGBoost (baseline + full models) (w/ & w/o NAs)
+# input: 05_model_setup.R -> output: data/results/xgb_results.rds
 
 library(here)
 library(xgboost)
-source(here("scripts", "05_model_setup.R"))
+source(here("scripts", "04_model_setup.R"))
 seed = seed
 
 # Test hyperparameters
-xgb_hyp_grid <- expand.grid(max_depth = c(2, 3, 4), eta = c(0.05, 0.1), nrounds = c(100, 300))
+xgb_hyp_grid <- expand.grid(max_depth = c(2, 3, 4), 
+                            eta = c(0.05, 0.1), 
+                            nrounds = c(100, 300))
 
 # Avg validation RMSE across folds (one for each grid row)
 xgb_cv_rmse <- function(vars, folds) {
@@ -21,7 +24,10 @@ xgb_cv_rmse <- function(vars, folds) {
                      xgb_grid$nrounds[i])
       pred <- predict(fit, xgb_mat(f$validate, vars))
       rmse(f$validate$on_track_rate, pred)
-    }) mean(fold_rmse)})}
+    }) 
+    mean(fold_rmse)
+  })
+ }
 
 # Hyperparameter tuning for baseline and full models
 xgb_run <- function(train_d, folds) {

@@ -1,7 +1,6 @@
-# File: 01_tidied_target.R
-# Purpose: import raw SY2014-15 to SY2023-24 (note: no data for SY2019-2020)
-# Input: data/raw/metrics_9ot_schoollevel.xlsx
-# Output: data/tidied/targetFOT_tidied.csv
+# 01_tidied_target.R
+# SUMMARY ... import raw SY2014-15 to SY2023-24 (note: no data for SY2019-2020)
+# input: data/raw/metrics_9ot_schoollevel.xlsx -> output: data/tidied/targetFOT_tidied.csv
 
 library(here)
 library(readxl)
@@ -39,7 +38,3 @@ targetFOT_long <- left_join(rates, counts, by = c("school_id", "school_year")) |
 # Keep SYs with a reported FOT rate for tidied target dataset
 targetFOT_tidied <- filter(targetFOT_long, !is.na(on_track_rate))
 write.csv(targetFOT_tidied, here("data", "tidied", "targetFOT_tidied.csv"), row.names = FALSE)
-
-# FOR METHODS: row counts
-nrow(targetFOT_long)
-nrow(targetFOT_tidied)

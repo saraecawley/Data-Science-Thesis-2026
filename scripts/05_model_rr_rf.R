@@ -1,12 +1,11 @@
-# 06_model_rr_rf.R
-# Purpose: Ridge regression and random forest (baseline + full models)
-# Input: 05_model_setup.R
-# Output: data/results/ridge_rf_results.rds
+# 05_model_rr_rf.R
+# SUMMARY ... ridge regression (rr) & random forest (rf) (baseline + full models)
+# input: 04_model_setup.R -> output: data/results/ridge_rf_results.rds
 
 library(here)
 library(glmnet)
 library(ranger)
-source(here("scripts", "05_model_setup.R"))
+source(here("scripts", "04_model_setup.R"))
 
 # RIDGE REGRESSION
 
@@ -77,7 +76,10 @@ rf_cv_rmse <- function(vars, grid) {
                     respect.unordered.factors = "order", seed = seed)
       pred <- predict(fit, f$validate)$predictions
       rmse(f$validate$on_track_rate, pred)
-    }) mean(fold_rmse)})}
+    }) 
+    mean(fold_rmse)
+  })
+ }
 
 # Hyperparameter tuning for baseline and full models
 rf_base_rmse <- rf_cv_rmse(base_vars, rf_base_grid)

@@ -1,8 +1,7 @@
-# File: 04_merge_targPred.R
-# Purpose: Join target + preds into one table & EDA (correlation matrix)
-# Input: data/tidied/targetFOT_tidied.csv, pred_li_el_iep_tidied.csv, 
-# pred_race_tidied.csv, school_types.csv
-# Output: data/tidied/merged_targPred_tidied.csv
+# 03_merged_TP.R
+# SUMMARY ... join target + preds into one table & EDA (correlation matrix)
+# input: data/tidied/targetFOT_tidied.csv, pred_li_el_iep_tidied.csv, pred_race_tidied.csv, & school_types.csv
+# output: data/tidied/merged_targPred_tidied.csv
 
 library(here)
 library(dplyr)

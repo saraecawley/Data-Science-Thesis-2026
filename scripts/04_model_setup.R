@@ -1,6 +1,6 @@
-# 05_model_setup.R
-# Purpose: Setup for all 3 models (ridge, random forest, and xgboost)
-# Input: data/tidied/merged_targPred_tidied.csv
+# 04_model_setup.R
+# SUMMARY ... setup for all 3 models (ridge, random forest, and xgboost)
+# input: data/tidied/merged_targPred_tidied.csv
 
 library(here)
 library(dplyr)
