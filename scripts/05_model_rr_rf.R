@@ -1,6 +1,6 @@
 # 05_model_rr_rf.R
 # SUMMARY ... ridge regression (rr) & random forest (rf) (baseline + full models)
-# input: 04_model_setup.R -> output: data/results/ridge_rf_results.rds
+# input: 04_model_setup.R -> output: data/results/rr_rf_results.rds
 
 library(here)
 library(glmnet)
@@ -115,6 +115,6 @@ rf_results <- data.frame(
   Validation_RMSE = c(min(rf_base_rmse), min(rf_full_rmse)),
   Test_RMSE = c(rf_test_base_rmse, rf_test_full_rmse))
 
-# Creating file containing ridge regression and random forest results
+# Creating file w/ ridge regression and random forest results
 saveRDS(list(rr = rr_results, rf = rf_results),
         here("data", "results", "rr_rf_results.rds"))

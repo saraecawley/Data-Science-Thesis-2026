@@ -3,7 +3,6 @@
 # input: 04_model_setup.R -> output: data/results/xgb_results.rds
 
 library(here)
-library(xgboost)
 source(here("scripts", "04_model_setup.R"))
 
 # Test hyperparameters
@@ -54,5 +53,5 @@ xgb_results <- rbind(
   xgb_row(xgb_na$base, "(w/ NAs) XGB Base"),
   xgb_row(xgb_na$full, "(w/ NAs) XGB Full"))
 
-# Creating file containing XGBoost results
+# Creating file w/ XGBoost results
 saveRDS(list(table = xgb_results, matched = xgb_mod_match), here("data", "results", "xgb_results.rds"))
