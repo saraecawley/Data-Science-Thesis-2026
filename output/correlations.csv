@@ -1,0 +1,7 @@
+"variable","on_track_rate","total_enrollment","pct_eng_learn","pct_spec_ed","pct_econ_disadv","simpson_index"
+"on_track_rate",1,0.09,-0.061,-0.056,-0.328,-0.261
+"total_enrollment",0.09,1,-0.095,-0.385,-0.457,-0.319
+"pct_eng_learn",-0.061,-0.095,1,0.468,0.196,-0.154
+"pct_spec_ed",-0.056,-0.385,0.468,1,0.21,-0.022
+"pct_econ_disadv",-0.328,-0.457,0.196,0.21,1,0.599
+"simpson_index",-0.261,-0.319,-0.154,-0.022,0.599,1

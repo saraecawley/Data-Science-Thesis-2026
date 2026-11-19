@@ -1,0 +1,7 @@
+"pair","seed","boot"
+"pct_eng_learn vs pct_spec_ed",0,0.053
+"pct_eng_learn vs pct_econ_disadv",0.05,0.313
+"pct_eng_learn vs simpson_index",0,0.313
+"pct_spec_ed vs pct_econ_disadv",0,0.043
+"pct_spec_ed vs simpson_index",0,0.287
+"pct_econ_disadv vs simpson_index",0,0.183

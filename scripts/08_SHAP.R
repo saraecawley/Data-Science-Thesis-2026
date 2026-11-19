@@ -20,6 +20,8 @@ main_val <- shap_var_val(main_xgb_fit, test_final)
 # Mean |SHAP|: each variable (on test rows)
 shap_var_imp <- function(fit) colMeans(abs(shap_var_val(fit, test_final)))
 main_imp <- colMeans(abs(main_val))
+# Combined importance of most correlated pair (% econ dis. & mod SI)
+main_pair_imp <- mean(abs(main_val[, "pct_econ_disadv"] + main_val[, "simpson_index"]))
 
 # Importance within each test year
 year_imp <- t(sapply(split(seq_len(nrow(test_final)), test_final$school_year),
@@ -61,6 +63,6 @@ stability <- list(
   boot = stability_summary(boot_imp[, core_vars], main_imp[core_vars]))
 
 # Creating file w/ SHAP + stability results
-saveRDS(list(main_imp = main_imp, main_val = main_val, year_imp = year_imp,
+saveRDS(list(main_imp = main_imp, main_pair_imp = main_pair_imp, main_val = main_val, year_imp = year_imp,
              seed_imp = seed_imp, boot_imp = boot_imp, pred_corr = pred_corr, stability = stability),
         here("data", "results", "shap_results.rds"))
