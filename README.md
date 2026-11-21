@@ -1,8 +1,11 @@
 # Data Science Thesis: WIP
-## Notable Folders 
-I'll include a brief description of the files needed to continue and build on this work (check CPS's data website @ https://www.cps.edu/about/district-data/ for all demographic and FOT files)
+
+## Notable Folders
+
+I'll include a brief description of the files needed to continue and build on this work (check CPS's data website \@ <https://www.cps.edu/about/district-data/> for all demographic and FOT files)
 
 ### Scripts
+
 - *01_tidied_target.R*
   - insert description
 - *02_tidied_predictors.R*
@@ -23,6 +26,7 @@ I'll include a brief description of the files needed to continue and build on th
   - insert description
 
 ### Data
+
 - *data/raw/lowincome_el_iep*: includes 9 .xls files (one for each SY's demographic data)
 - *data/raw/metrics_9ot_schoollevel.xlsx*
 - *data/raw/race_ethnicity*: includes 9 .xls files (one for each SY's race & ethnicity data)
@@ -38,6 +42,7 @@ I'll include a brief description of the files needed to continue and build on th
 - *data/results/xgb_results.rds*
 
 ### Output
+
 - *correlations.csv*
 - *importance_by_year.csv*
 - *importance.png*
