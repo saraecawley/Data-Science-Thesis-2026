@@ -42,12 +42,13 @@ ggplot(shap_imp_plot, aes(x = main, y = variable)) +
   geom_linerange(aes(xmin = boot_low, xmax = boot_high)) +
   geom_linerange(aes(xmin = seed_low, xmax = seed_high), linewidth = 2) +
   geom_point(size = 2.5) +
-  labs(x = "Mean |SHAP| (% points of FOT rate)", y = NULL) +
+  labs(x = "Mean |SHAP| (percentage points of FOT rate)", y = NULL) +
   theme_minimal()
 ggsave(here("output", "importance.png"), width = 7, height = 4)
 
 # Importance within each test SY
 save_tbl(cbind(school_year = rownames(shap_results$year_imp), as.data.frame(shap_results$year_imp)), "importance_by_year.csv")
+save_tbl(data.frame(pair = "Econ. Disadv. + Simpson Index", mean_abs_shap = shap_results$main_pair_imp), "importance_pair.csv")
 
 # STABILITY OF CORE PREDICTORS
 core_labels <- var_labels[core_vars]
@@ -55,9 +56,9 @@ core_labels <- var_labels[core_vars]
 # Share of importance (mean, sd) & rank-1 frequency; seeds vs. bootstrap
 stability_tbl <- data.frame(
   variable = core_labels,
-  seed_share_mean = stability$seed$share["mean", core_vars], seed_share_sd = stability$seed$share["sd", core_vars],
+  seed_share_mean = stability$seed$share["mean", core_vars],
   seed_rank1 = as.numeric(stability$seed$rank1[core_vars]),
-  boot_share_mean = stability$boot$share["mean", core_vars], boot_share_sd = stability$boot$share["sd", core_vars],
+  boot_share_mean = stability$boot$share["mean", core_vars],
   boot_rank1 = as.numeric(stability$boot$rank1[core_vars]),
   row.names = NULL)
 save_tbl(stability_tbl, "stability_share_rank1.csv")
@@ -66,21 +67,6 @@ save_tbl(stability_tbl, "stability_share_rank1.csv")
 flips_tbl <- data.frame(pair = names(stability$seed$flips), seed = stability$seed$flips, boot = stability$boot$flips,
                         row.names = NULL)
 save_tbl(flips_tbl, "stability_flips.csv")
-
-# Spearman rank correlation with the main model
-spearman_tbl <- data.frame(
-  runs = c("Seeds", "Bootstrap"),
-  mean = c(mean(stability$seed$spearman), mean(stability$boot$spearman)),
-  min = c(min(stability$seed$spearman), min(stability$boot$spearman)),
-  share_below_0.5 = c(mean(stability$seed$spearman < 0.5), mean(stability$boot$spearman < 0.5)))
-save_tbl(spearman_tbl, "stability_spearman.csv")
-
-# Frequency of each core_var ranking first in bootstrap resamples
-ggplot(stability_tbl, aes(x = boot_rank1, y = reorder(variable, boot_rank1))) +
-  geom_col() +
-  labs(x = "Share of bootstrap resamples ranked first", y = NULL) +
-  theme_minimal()
-ggsave(here("output", "rank1_bootstrap.png"), width = 7, height = 3)
 
 # PREDICTOR CORRELATIONS (training rows)
 corrs <- cor(train_final[, c("on_track_rate", "total_enrollment", core_vars)])

@@ -1,5 +1,5 @@
-"variable","seed_share_mean","seed_share_sd","seed_rank1","boot_share_mean","boot_share_sd","boot_rank1"
-"% English Learners",0.116,0.022,0,0.165,0.09,0.037
-"% Students w/ Disabilities",0.514,0.018,1,0.444,0.139,0.677
-"% Econ. Disadvantaged",0.065,0.014,0,0.111,0.081,0.023
-"Modified Simpson Index",0.305,0.027,0,0.279,0.15,0.263
+"variable","seed_share_mean","seed_rank1","boot_share_mean","boot_rank1"
+"% English Learners",0.116,0,0.165,0.037
+"% Students w/ Disabilities",0.514,1,0.444,0.677
+"% Econ. Disadvantaged",0.065,0,0.111,0.023
+"Modified Simpson Index",0.305,0,0.279,0.263
