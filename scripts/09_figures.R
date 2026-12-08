@@ -39,12 +39,14 @@ shap_imp_plot$variable <- factor(shap_imp_plot$variable, levels = shap_imp_plot$
 
 # SHAP IMPORTANCE GGPLOT: thin line = bootstrap CI; thick line = range across seeds; dot = main model
 ggplot(shap_imp_plot, aes(x = main, y = variable)) +
-  geom_linerange(aes(xmin = boot_low, xmax = boot_high)) +
-  geom_linerange(aes(xmin = seed_low, xmax = seed_high), linewidth = 2) +
-  geom_point(size = 2.5) +
+  geom_linerange(aes(xmin = boot_low, xmax = boot_high), color = "grey60", linewidth = 0.6) +
+  geom_linerange(aes(xmin = seed_low, xmax = seed_high), color = "#2a6ebb", linewidth = 2.5) +
+  geom_point(shape = 21, fill = "white", size = 2.5, stroke = 1) +
+  scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +
   labs(x = "Mean |SHAP| (percentage points of FOT rate)", y = NULL) +
-  theme_minimal()
-ggsave(here("output", "importance.png"), width = 7, height = 4)
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
+ggsave(here("output", "importance.png"), width = 6.5, height = 3.5, dpi = 300)
 
 # Importance within each test SY
 save_tbl(cbind(school_year = rownames(shap_results$year_imp), as.data.frame(shap_results$year_imp)), "importance_by_year.csv")
