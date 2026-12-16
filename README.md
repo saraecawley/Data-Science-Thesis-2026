@@ -1,4 +1,5 @@
-# Data Science Thesis: WIP
+# Freshman On-Track Rates and Chicago Public Schools’ Opportunity Index:A Machine Learning Analysis
+# Data Science Thesis 2026
 
 ## Notable Folders
 
