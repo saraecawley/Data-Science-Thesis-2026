@@ -1,4 +1,4 @@
-# Freshman On-Track Rates and Chicago Public Schools’ Opportunity Index:A Machine Learning Analysis
+# Freshman On-Track Rates and Chicago Public Schools’ Opportunity Index: A Machine Learning Analysis
 
 ## Notable Folders
 
