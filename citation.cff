@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+authors:
+- family-names: "Cawley"
+  given-names: "Sara"
+title: "Thesis Data: Freshman On-Track Rates and CPS' Opportunity Index (Machine Learning Analysis)"
+version: 1.0.0
+date-released: 2026-12-16
+url: "https://github.com/saraecawley/Data-Science-Thesis-2026"
