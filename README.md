@@ -1,8 +1,8 @@
 # Freshman On-Track Rates and Chicago Public Schools’ Opportunity Index: A Machine Learning Analysis
 
-## Notable Folders
-
 Below are all files needed to continue and build on this work (check CPS's data website \@ <https://www.cps.edu/about/district-data/> for all demographic and FOT files).
+
+## Notable Folders
 
 ### Scripts
 
